@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THEDEVSCHRONICLE</title>
+    <script>
+        (function(){var t=localStorage.getItem('tdc-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.replace('light','dark')}})();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{display:['"Playfair Display"','serif'],body:['"Lora"','serif'],sans:['"Inter"','sans-serif']},colors:{paper:'#f6f3ec','paper-d':'#090908',ink:'#111','ink-l':'#e5e2db',mute:'#8a8580','mute-d':'#585550',rule:'#d5d0c6','rule-d':'#1e1d1b'}}}}
+    </script>
+    <style>
+        html{scroll-behavior:smooth}
+        #ov{position:fixed;inset:0;z-index:9999;pointer-events:none;transition:opacity 1.2s cubic-bezier(.22,1,.36,1)}
+        .light #ov{background:#f6f3ec}.dark #ov{background:#090908}
+        #mast{opacity:0;transform:translateY(-18px);animation:mI .9s cubic-bezier(.22,1,.36,1) .3s forwards}
+        @keyframes mI{to{opacity:1;transform:translateY(0)}}
+        .tk-track{animation:tkS 55s linear infinite}.tk-track:hover{animation-play-state:paused}
+        @keyframes tkS{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        .lu{position:relative;text-decoration:none}.lu::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:1px;background:currentColor;transition:width .4s cubic-bezier(.22,1,.36,1)}.lu:hover::after{width:100%}
+        .img-e{filter:grayscale(100%) contrast(1.05);transition:filter .7s ease,transform .9s cubic-bezier(.22,1,.36,1)}.img-e:hover{filter:grayscale(20%);transform:scale(1.03)}
+        .orn{display:flex;align-items:center;gap:.75rem}.orn::before,.orn::after{content:'';flex:1;height:1px}
+        .light .orn::before,.light .orn::after{background:#d5d0c6}.dark .orn::before,.dark .orn::after{background:#1e1d1b}
+        #feed-wrap{transition:opacity .25s ease,transform .25s ease}#feed-wrap.fading{opacity:0;transform:translateY(8px)}
+        [data-r]{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}[data-r].vis{opacity:1;transform:translateY(0)}
+        .fi{cursor:pointer;transition:opacity .25s ease}.fi:hover{opacity:.65}.fi:hover .fi-h{text-decoration:underline;text-underline-offset:3px}
+        #mob{transform:translateX(100%);transition:transform .5s cubic-bezier(.16,1,.3,1)}#mob.open{transform:translateX(0)}
+        .ham span{display:block;width:20px;height:1px;background:currentColor;transition:all .3s cubic-bezier(.22,1,.36,1)}.ham.on span:nth-child(1){transform:translateY(6px) rotate(45deg)}.ham.on span:nth-child(2){opacity:0;transform:scaleX(0)}.ham.on span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+        #av{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease}#av.active{opacity:1;visibility:visible}
+        #av .av-body{transform:translateY(12px);opacity:0;transition:transform .5s cubic-bezier(.22,1,.36,1) .08s,opacity .4s ease .08s}#av.active .av-body{transform:translateY(0);opacity:1}
+        .dc::first-letter{float:left;font-family:'Playfair Display',serif;font-size:3.8em;font-weight:700;line-height:.78;margin:.05em .08em 0 0}
+        .nav-a{position:relative}.nav-a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:currentColor;transition:width .35s cubic-bezier(.22,1,.36,1)}.nav-a.on::after{width:100%}
+        .pg-btn{transition:opacity .2s ease,transform .2s ease}.pg-btn:hover:not(:disabled){opacity:.6}.pg-btn:disabled{opacity:.25;cursor:default}
+        ::-webkit-scrollbar{width:4px}.light ::-webkit-scrollbar-track{background:#f6f3ec}.light ::-webkit-scrollbar-thumb{background:#d5d0c6;border-radius:4px}.dark ::-webkit-scrollbar-track{background:#090908}.dark ::-webkit-scrollbar-thumb{background:#1e1d1b;border-radius:4px}
+        .light ::selection{background:rgba(17,17,17,.1)}.dark ::selection{background:rgba(229,226,219,.1)}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-r],#mast{opacity:1;transform:none}}
+    </style>
+</head>
+<body class="bg-paper dark:bg-paper-d text-ink dark:text-ink-l font-body antialiased">
+
+<div id="ov"></div>
+
+<!-- Mobile Menu -->
+<div id="mob" class="fixed inset-0 z-50 bg-paper dark:bg-paper-d flex flex-col items-center justify-center gap-7">
+    <button id="mob-x" aria-label="Close" class="absolute top-7 right-5 ham on flex flex-col gap-[5px] p-1.5 text-mute dark:text-mute-d"><span></span><span></span><span></span></button>
+    <a href="#" class="ml font-display text-3xl tracking-wider lu" data-cat="home">Home</a>
+    <a href="#" class="ml font-display text-3xl tracking-wider lu" data-cat="ai">AI</a>
+    <a href="#" class="ml font-display text-3xl tracking-wider lu" data-cat="web">Web</a>
+    <a href="#" class="ml font-display text-3xl tracking-wider lu" data-cat="startups">Startups</a>
+    <a href="#" class="ml font-display text-3xl tracking-wider lu" data-cat="developers">Developers</a>
+</div>
+
+<!-- Article View -->
+<div id="av" class="fixed inset-0 z-40 bg-paper dark:bg-paper-d overflow-y-auto">
+    <div class="av-body max-w-[680px] mx-auto px-5 sm:px-6 py-10 sm:py-16">
+        <button id="av-back" class="mb-10 font-sans text-[11px] tracking-[.18em] uppercase text-mute dark:text-mute-d hover:text-ink dark:hover:text-ink-l transition-colors flex items-center gap-2">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>Back
+        </button>
+        <div id="av-c"></div>
+    </div>
+</div>
+
+<!-- Header -->
+<header id="mast" class="pt-7 sm:pt-9 md:pt-10 pb-0 px-4 sm:px-6">
+    <div class="flex items-center justify-between max-w-[72rem] mx-auto mb-4">
+        <span id="hd-date" class="font-sans text-[9px] sm:text-[10px] tracking-[.18em] text-mute dark:text-mute-d uppercase"></span>
+        <div class="flex items-center gap-3">
+            <button id="th-btn" aria-label="Toggle theme" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-rule/40 dark:hover:bg-rule-d/40 text-mute dark:text-mute-d transition-colors">
+                <svg id="i-sun" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+                <svg id="i-moon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+            </button>
+            <button id="ham-b" aria-label="Menu" class="md:hidden ham flex flex-col gap-[5px] p-1.5 text-mute dark:text-mute-d"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+    <div class="text-center mb-4">
+        <h1 class="font-display text-[1.5rem] sm:text-4xl md:text-[3.5rem] lg:text-[4rem] font-bold tracking-[.07em] sm:tracking-[.09em] leading-none">THEDEVSCHRONICLE</h1>
+        <p class="font-sans text-[8px] sm:text-[9px] tracking-[.32em] text-mute dark:text-mute-d mt-2 uppercase">The Daily Chronicle of Technology, Developers &amp; Innovation</p>
+    </div>
+    <nav class="hidden md:flex justify-center gap-7 lg:gap-9 mb-5" aria-label="Main">
+        <a href="#" class="nav-a font-sans text-[11px] lg:text-[12px] tracking-[.14em] uppercase text-ink dark:text-ink-l hover:text-mute dark:hover:text-mute-d transition-colors on" data-cat="home">Home</a>
+        <a href="#" class="nav-a font-sans text-[11px] lg:text-[12px] tracking-[.14em] uppercase text-ink dark:text-ink-l hover:text-mute dark:hover:text-mute-d transition-colors" data-cat="ai">AI</a>
+        <a href="#" class="nav-a font-sans text-[11px] lg:text-[12px] tracking-[.14em] uppercase text-ink dark:text-ink-l hover:text-mute dark:hover:text-mute-d transition-colors" data-cat="web">Web</a>
+        <a href="#" class="nav-a font-sans text-[11px] lg:text-[12px] tracking-[.14em] uppercase text-ink dark:text-ink-l hover:text-mute dark:hover:text-mute-d transition-colors" data-cat="startups">Startups</a>
+        <a href="#" class="nav-a font-sans text-[11px] lg:text-[12px] tracking-[.14em] uppercase text-ink dark:text-ink-l hover:text-mute dark:hover:text-mute-d transition-colors" data-cat="developers">Developers</a>
+    </nav>
+    <div class="max-w-[72rem] mx-auto border-t border-rule dark:border-rule-d"></div>
+</header>
+
+<!-- Ticker -->
+<div class="border-b border-rule dark:border-rule-d overflow-hidden">
+    <div class="tk-track flex whitespace-nowrap py-2 px-4">
+        <span class="font-sans text-[10px] sm:text-[11px] tracking-[.04em] text-mute dark:text-mute-d inline-flex items-center gap-3">
+            <span class="font-semibold uppercase tracking-[.15em] text-[8px]">Latest</span><span class="w-1 h-1 rounded-full bg-mute/40"></span>AI coding assistants now handle 40% of enterprise code generation tasks<span class="w-1 h-1 rounded-full bg-mute/30"></span>React 20 introduces native compiler promising 10x build performance<span class="w-1 h-1 rounded-full bg-mute/30"></span>OpenAI releases new model surpassing human benchmarks on SWE-Bench<span class="w-1 h-1 rounded-full bg-mute/30"></span>Rust adoption in enterprise backends grows 340% year-over-year<span class="w-1 h-1 rounded-full bg-mute/30"></span>AI-native dev platform raises $200M Series C at $2B valuation<span class="w-1 h-1 rounded-full bg-mute/30"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        </span>
+        <span class="font-sans text-[10px] sm:text-[11px] tracking-[.04em] text-mute dark:text-mute-d inline-flex items-center gap-3" aria-hidden="true">
+            <span class="font-semibold uppercase tracking-[.15em] text-[8px]">Latest</span><span class="w-1 h-1 rounded-full bg-mute/40"></span>AI coding assistants now handle 40% of enterprise code generation tasks<span class="w-1 h-1 rounded-full bg-mute/30"></span>React 20 introduces native compiler promising 10x build performance<span class="w-1 h-1 rounded-full bg-mute/30"></span>OpenAI releases new model surpassing human benchmarks on SWE-Bench<span class="w-1 h-1 rounded-full bg-mute/30"></span>Rust adoption in enterprise backends grows 340% year-over-year<span class="w-1 h-1 rounded-full bg-mute/30"></span>AI-native dev platform raises $200M Series C at $2B valuation<span class="w-1 h-1 rounded-full bg-mute/30"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        </span>
+    </div>
+</div>
+
+<!-- Main -->
+<main class="px-4 sm:px-6">
+    <!-- Featured -->
+    <section id="feat-sec" class="max-w-[72rem] mx-auto pt-10 sm:pt-12 md:pt-16 pb-0">
+        <div id="feat-c"></div>
+    </section>
+
+    <div class="max-w-[740px] mx-auto"><div class="orn text-mute/30 dark:text-mute-d/30 text-[8px]"></div></div>
+
+    <!-- Feed -->
+    <section class="max-w-[740px] mx-auto pt-8 sm:pt-10 pb-4">
+        <div class="mb-7">
+            <span id="feed-label" class="font-sans text-[9px] tracking-[.32em] uppercase text-mute dark:text-mute-d">Latest News</span>
+            <div class="w-10 h-px bg-rule dark:bg-rule-d mt-2.5"></div>
+        </div>
+        <div id="feed-wrap"></div>
+    </section>
+
+    <!-- Pagination -->
+    <div class="max-w-[740px] mx-auto pb-12 sm:pb-16">
+        <div id="pg-c" class="flex items-center justify-center gap-1.5 sm:gap-2 pt-8 border-t border-rule/60 dark:border-rule-d/60"></div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-rule dark:border-rule-d px-4 sm:px-6 pt-12 pb-8">
+    <div class="max-w-[72rem] mx-auto">
+        <div class="text-center mb-10">
+            <h3 class="font-display text-lg sm:text-xl tracking-[.1em] font-bold">THEDEVSCHRONICLE</h3>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center mb-10">
+            <div><h4 class="font-sans text-[8px] tracking-[.25em] uppercase text-mute dark:text-mute-d mb-3">About</h4><ul class="space-y-2"><li><a href="#" class="lu font-body text-[12px]">Our Story</a></li><li><a href="#" class="lu font-body text-[12px]">Team</a></li></ul></div>
+            <div><h4 class="font-sans text-[8px] tracking-[.25em] uppercase text-mute dark:text-mute-d mb-3">Contact</h4><ul class="space-y-2"><li><a href="#" class="lu font-body text-[12px]">Editorial</a></li><li><a href="#" class="lu font-body text-[12px]">Advertising</a></li></ul></div>
+            <div><h4 class="font-sans text-[8px] tracking-[.25em] uppercase text-mute dark:text-mute-d mb-3">Submit</h4><ul class="space-y-2"><li><a href="#" class="lu font-body text-[12px]">Submit News</a></li><li><a href="#" class="lu font-body text-[12px]">Guidelines</a></li></ul></div>
+            <div><h4 class="font-sans text-[8px] tracking-[.25em] uppercase text-mute dark:text-mute-d mb-3">Archive</h4><ul class="space-y-2"><li><a href="#" class="lu font-body text-[12px]">All Issues</a></li><li><a href="#" class="lu font-body text-[12px]">By Topic</a></li></ul></div>
+        </div>
+        <div class="border-t border-rule/50 dark:border-rule-d/50 pt-6 text-center">
+            <p class="font-sans text-[9px] tracking-wider text-mute dark:text-mute-d">&copy; 2025 TheDevsChronicle. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

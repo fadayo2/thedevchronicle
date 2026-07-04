@@ -1,10 +1,3 @@
-/* ═══════════════════════════════════════════════════════════════
-   THEDEVSCHRONICLE — Editorial Desk
-   Extended with:
-     • Inline image toolbar button (`![alt](url)`)
-     • Cover image URL (online source) in addition to upload
-     • Download report as high‑quality PNG image (html2canvas)
-   ═══════════════════════════════════════════════════════════════ */
 (function(){
 'use strict';
 
